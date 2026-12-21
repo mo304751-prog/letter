@@ -1,0 +1,45 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0}</style></head><body>
+<title>A letter for you</title>
+<meta name="claude:search" content="An animated love letter page. Two cuddly bears hug among floating hearts and roses under the words I love you baby, with a button that sends more hugs.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@600&display=swap">
+<style>
+:root{--bg:#ffdbe5;--ink:#a3123d;--accent:#e0315f;color-scheme:light}
+html,body{height:100%}
+body{background:radial-gradient(circle at 50% 45%,#fff3f6,var(--bg) 75%);color:var(--ink);font-family:Quicksand,sans-serif;overflow:hidden}
+main{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding-inline:16px;box-sizing:border-box;text-align:center;position:relative;z-index:2}
+h1{font-family:Pacifico,cursive;font-weight:400;font-size:clamp(2.4rem,11vw,5rem);margin:0;line-height:1.4;animation:beat 1.3s infinite}
+svg.bears{width:min(88vw,380px);max-height:48vh}
+button{font:600 1.05rem Quicksand,sans-serif;background:var(--accent);color:#fff;border:0;border-radius:99px;padding:13px 30px;cursor:pointer;box-shadow:0 6px 18px #e0315f55}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.l,.r{transform-box:fill-box;transform-origin:50% 100%;animation:hugL 2.4s ease-in-out infinite}
+.r{animation-name:hugR}
+@keyframes hugL{0%,100%{transform:translateX(-14px) rotate(-3deg)}50%{transform:translateX(9px) rotate(6deg)}}
+@keyframes hugR{0%,100%{transform:translateX(14px) rotate(3deg)}50%{transform:translateX(-9px) rotate(-6deg)}}
+@keyframes beat{0%,30%,100%{transform:scale(1)}15%{transform:scale(1.07)}}
+.p{position:fixed;top:0;left:0;pointer-events:none;z-index:1}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<main>
+<h1>I love you baby</h1>
+<svg class="bears" viewBox="0 0 400 300" role="img" aria-label="Two bears hugging">
+<defs><path id="h" d="M0 8C-14-2-10-14 0-6C10-14 14-2 0 8Z"/></defs>
+<use href="#h" transform="translate(200 45) scale(3)" fill="#e0315f"/>
+<ellipse cx="200" cy="282" rx="150" ry="12" fill="#e0315f" opacity=".15"/>
+<g class="l"><circle cx="95" cy="98" r="23" fill="#b97a50"/><circle cx="182" cy="96" r="23" fill="#b97a50"/><ellipse cx="140" cy="228" rx="65" ry="55" fill="#b97a50"/><circle cx="140" cy="142" r="60" fill="#c88a5e"/><ellipse cx="148" cy="164" rx="27" ry="20" fill="#f6dcc4"/><ellipse cx="150" cy="156" rx="9" ry="6" fill="#4a2a1d"/><path d="M106 135q11-12 22 0M158 135q11-12 22 0M137 170q11 10 22 0" fill="none" stroke="#4a2a1d" stroke-width="4" stroke-linecap="round"/><circle cx="103" cy="160" r="10" fill="#ff7d9c" opacity=".7"/></g>
+<g class="r"><circle cx="218" cy="96" r="23" fill="#e8b98c"/><circle cx="305" cy="98" r="23" fill="#e8b98c"/><ellipse cx="260" cy="228" rx="65" ry="55" fill="#e8b98c"/><circle cx="260" cy="142" r="60" fill="#f3cba2"/><ellipse cx="252" cy="164" rx="27" ry="20" fill="#fff0e0"/><ellipse cx="250" cy="156" rx="9" ry="6" fill="#4a2a1d"/><path d="M220 135q11-12 22 0M272 135q11-12 22 0M241 170q11 10 22 0" fill="none" stroke="#4a2a1d" stroke-width="4" stroke-linecap="round"/><circle cx="297" cy="160" r="10" fill="#ff7d9c" opacity=".7"/><g transform="translate(285 100)"><circle r="14" fill="#e0315f"/><path d="M-6 0c0-9 13-8 12 1s-12 7-9-1" fill="none" stroke="#ffb3c6" stroke-width="3"/></g>
+<path d="M235 218Q185 238 140 208" fill="none" stroke="#e8b98c" stroke-width="30" stroke-linecap="round"/></g>
+<path class="l" d="M165 208Q215 188 262 214" fill="none" stroke="#b97a50" stroke-width="28" stroke-linecap="round"/>
+</svg>
+<button id="hug">Send a hug 🤗</button>
+</main>
+<script>
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function drop(ch,x,y,dx,dy,ms,size){const e=document.createElement('span');e.className='p';e.textContent=ch;e.style.fontSize=size+'px';document.body.append(e);
+e.animate([{transform:`translate(${x}px,${y}px)`,opacity:1},{transform:`translate(${x+dx}px,${y+dy}px) rotate(${Math.random()*360-180}deg)`,opacity:.2}],{duration:ms,easing:'ease-out',fill:'forwards'}).onfinish=()=>e.remove()}
+const pick=a=>a[Math.random()*a.length|0];
+function fall(){drop(pick(['🌹','🌸','❤️','💕','💗']),Math.random()*innerWidth,-40,Math.random()*120-60,innerHeight+80,5000+Math.random()*3000,18+Math.random()*22)}
+if(!still){for(let i=0;i<10;i++)setTimeout(fall,i*150);setInterval(fall,350)}
+document.getElementById('hug').onclick=()=>{for(let i=0;i<40;i++){const a=Math.random()*6.28,d=120+Math.random()*260;drop(pick(['🤗','❤️','💖','🌹','😘']),innerWidth/2,innerHeight/2,Math.cos(a)*d,Math.sin(a)*d,1500,22+Math.random()*24)}}
+</script>
+</body></html>
